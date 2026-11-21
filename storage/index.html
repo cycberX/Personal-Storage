@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230284c7'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SanOS 1.0.0 — Desktop Operating System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Inline anti-FOUC theme hydration script -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('bizos-theme');
+          var isDark = saved ? saved === 'dark' : (saved === 'system' ? window.matchMedia('(prefers-color-scheme: dark)').matches : true);
+          var html = document.documentElement;
+          if (isDark) {
+            html.classList.add('dark');
+            html.classList.remove('light');
+          } else {
+            html.classList.add('light');
+            html.classList.remove('dark');
+          }
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) {
+            meta.content = saved === 'light' ? 'light' : (saved === 'dark' ? 'dark' : 'light dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="overflow-hidden select-none bg-[var(--shell-bg)] text-foreground antialiased font-sans h-screen w-screen transition-colors duration-300">
+    <div id="root" class="h-full w-full overflow-hidden"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

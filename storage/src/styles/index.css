@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+
+  /* Neutral theme background color for shell canvas, sidebar, and docks */
+  --shell-bg: #0b0f17;
+  --sidebar-dock-bg: #0b0f17;
+  --background: #0b0f17;
+  --foreground: #f8fafc;
+
+  /* Accent palette */
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --primary-light: #38bdf8;
+  --primary-dark: #075985;
+  --primary-badge-bg: rgba(255, 255, 255, 0.1);
+  --primary-badge-text: #f8fafc;
+  --accent-icon: #f8fafc;
+  --accent-ring: rgba(255, 255, 255, 0.4);
+  --secondary: #94a3b8;
+  --muted-color: #94a3b8;
+
+  --ghost-bg: rgba(255, 255, 255, 0.05);
+  --ghost-hover-bg: rgba(255, 255, 255, 0.1);
+  --ghost-active: rgba(255, 255, 255, 0.16);
+  --ghost-glow: rgba(255, 255, 255, 0.2);
+  --wallpaper-overlay: rgba(10, 12, 16, 0.35);
+
+  --glass-surface: rgba(15, 20, 30, 0.72);
+}
+
+.light {
+  color-scheme: light;
+
+  /* Identical background color for shell canvas, sidebar, and docks */
+  --shell-bg: #f8fafc;
+  --sidebar-dock-bg: #f8fafc;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+
+  /* Dark Sky Blue palette */
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --primary-light: #0ea5e9;
+  --primary-dark: #075985;
+  --primary-badge-bg: rgba(2, 132, 199, 0.12);
+  --primary-badge-text: #0284c7;
+  --accent-icon: #0284c7;
+  --accent-ring: #0284c7;
+  --secondary: #64748b;
+  --muted-color: #64748b;
+
+  --ghost-bg: rgba(15, 23, 42, 0.04);
+  --ghost-hover-bg: rgba(15, 23, 42, 0.08);
+  --ghost-active: rgba(15, 23, 42, 0.12);
+  --ghost-glow: rgba(2, 132, 199, 0.25);
+  --wallpaper-overlay: rgba(248, 250, 252, 0.22);
+
+  --glass-surface: rgba(255, 255, 255, 0.72);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Identical background color for shell canvas, sidebar, and docks */
+  --shell-bg: #0b0f17;
+  --sidebar-dock-bg: #0b0f17;
+  --background: #0b0f17;
+  /* In dark mode: ONLY white text */
+  --foreground: #ffffff;
+  --muted-color: rgba(255, 255, 255, 0.65);
+
+  /* In dark mode: NO blue anywhere! Pure white & monochrome silver per user specification */
+  --primary: #ffffff;
+  --primary-hover: #f1f5f9;
+  --primary-light: #ffffff;
+  --primary-dark: #cbd5e1;
+  --primary-badge-bg: rgba(255, 255, 255, 0.12);
+  --primary-badge-text: #ffffff;
+  --accent-icon: #ffffff;
+  --accent-ring: rgba(255, 255, 255, 0.8);
+  --secondary: rgba(255, 255, 255, 0.75);
+
+  --ghost-bg: rgba(255, 255, 255, 0.05);
+  --ghost-hover-bg: rgba(255, 255, 255, 0.1);
+  --ghost-active: rgba(255, 255, 255, 0.16);
+  --ghost-glow: rgba(255, 255, 255, 0.25);
+  --wallpaper-overlay: rgba(10, 12, 16, 0.35);
+
+  --glass-surface: rgba(15, 20, 30, 0.72);
+}
+
+/* Custom scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.2) transparent;
+}
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Glassify utility class */
+.glassify {
+  background: var(--glass-surface);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+}
+
+/* 
+  Interactive Input with ROUNDED FULL (Per user specification: 'add redius rounded full for input and buttons all')
+*/
+.input-interactive {
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.light .input-interactive {
+  background: #ffffff;
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #0f172a;
+}
+.dark .input-interactive {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+.input-interactive:focus {
+  border-color: var(--accent-ring);
+  box-shadow: 0 0 0 3px var(--ghost-glow), 0 1px 2px rgba(0, 0, 0, 0.08);
+  outline: none;
+}
+.dark .input-interactive:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* 
+  3D Button Effect: ROUNDED FULL + Top/Bottom Border + Dome Gradient
+*/
+.btn-3d {
+  position: relative;
+  border-radius: 9999px;
+  border-left: none;
+  border-right: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.28);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s ease, opacity 0.12s ease;
+  user-select: none;
+  cursor: pointer;
+}
+.btn-3d:active {
+  transform: translateY(1.5px) scale(0.97);
+  border-bottom-width: 1px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  opacity: 0.9;
+}
+
+/* Primary Dark Sky Blue 3D Button */
+.btn-3d-primary {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 2px solid #075985;
+  box-shadow: 0 2px 5px rgba(2, 132, 199, 0.35), 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.btn-3d-primary:hover {
+  background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 45%, #026ca3 100%);
+}
+.dark .btn-3d-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 50%, #e2e8f0 100%);
+  color: #090d16;
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 2px solid rgba(148, 163, 184, 0.8);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.dark .btn-3d-primary:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 50%, #cbd5e1 100%);
+}
+
+/* White / Light 3D Button */
+.btn-3d-white {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 55%, #e2e8f0 100%);
+  color: #0f172a;
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 2px solid rgba(148, 163, 184, 0.6);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.dark .btn-3d-white {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.03) 100%);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* iOS tactile feedback helper with rounded-full */
+.btn-ios {
+  border-radius: 9999px;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+}
+.btn-ios:active {
+  transform: scale(0.94);
+  opacity: 0.86;
+}
+
+/* Dock item transition */
+.dock-item {
+  position: relative;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.15s ease;
+  cursor: pointer;
+}
+.dock-item:hover {
+  transform: translateY(-2px) scale(1.08);
+}
+.dock-item:active {
+  transform: scale(0.93) translateY(0);
+}
+
+/* Running line animation for setup & loader */
+@keyframes runningLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+.running-line {
+  animation: runningLine 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+

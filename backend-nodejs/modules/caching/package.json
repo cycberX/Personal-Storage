@@ -1,0 +1,35 @@
+{
+  "name": "omnicache",
+  "version": "1.0.0",
+  "description": "Zero-dependency automatic request & response caching middleware for Vercel, Render, and Serverless functions",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {},
+  "keywords": [
+    "cache",
+    "caching",
+    "middleware",
+    "vercel",
+    "render",
+    "serverless",
+    "express",
+    "nextjs",
+    "zero-dependency",
+    "etag",
+    "swr",
+    "lru"
+  ],
+  "author": "",
+  "license": "MIT"
+}
